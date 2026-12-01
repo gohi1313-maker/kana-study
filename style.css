@@ -621,7 +621,7 @@ main { position: relative; z-index: 1; padding: 34px 0 96px; }
 .examples button.play:hover { background: var(--indigo-ghost); color: var(--indigo); }
 
 /* ---------- 8. 카드 학습 ---------- */
-.fc-stage { position: relative; max-width: 480px; margin: 24px auto 18px; perspective: 1800px; }
+.fc-stage { position: relative; max-width: 480px; margin: 24px auto 18px; }
 .fc-nav {
   position: absolute; top: 50%; transform: translateY(-50%); z-index: 4;
   width: 36px; height: 60px;
@@ -647,17 +647,15 @@ main { position: relative; z-index: 1; padding: 34px 0 96px; }
 .fc-inner {
   position: relative;
   display: grid;
-  transform-style: preserve-3d;
-  transition: transform .62s var(--ease);
+  perspective: 1500px;
   border-radius: 22px;
-  will-change: transform;
 }
-.flashcard.is-flipped .fc-inner { transform: rotateY(180deg); }
 .fc-face {
   grid-area: 1 / 1;
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
-  transform: rotateY(0deg) translateZ(1px);
+  transform: rotateY(0deg);
+  transition: transform .62s var(--ease);
   border-radius: 22px;
   border: 1px solid var(--line);
   background: var(--paper-2);
@@ -668,14 +666,17 @@ main { position: relative; z-index: 1; padding: 34px 0 96px; }
   min-height: 340px;
   overflow: hidden;
 }
+.fc-front { transform: rotateY(0deg); }
+.flashcard.is-flipped .fc-front { transform: rotateY(180deg); }
 .fc-face.is-hidden { visibility: hidden; }
 .fc-back {
-  transform: rotateY(180deg) translateZ(1px);
+  transform: rotateY(-180deg);
   justify-content: flex-start;
   gap: 6px;
   padding: 30px 18px 18px;
   overflow: visible;
 }
+.flashcard.is-flipped .fc-back { transform: rotateY(0deg); }
 .fc-front::before {
   content: "あ"; position: absolute;
   font-family: var(--mincho); font-size: 220px; color: var(--ink); opacity: .03;
@@ -1111,4 +1112,5 @@ main { position: relative; z-index: 1; padding: 34px 0 96px; }
     transition-duration: .001ms !important;
   }
   .fc-inner { transition: none; }
+  .fc-face { transition: none; }
 }
