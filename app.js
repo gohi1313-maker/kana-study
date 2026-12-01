@@ -283,7 +283,7 @@
     const cols = isYoon ? 3 : 5;
 
     const table = $('#kanaTable');
-    table.className = 'kana-table cols-' + cols;
+    table.className = 'kana-table cols-' + cols + ' ' + (script === 'both' ? 'two' : 'one');
 
     let html = '<div class="kt-head"></div>';
     if (isYoon) {

@@ -305,20 +305,22 @@ main { position: relative; z-index: 1; padding: 34px 0 96px; }
   border-radius: var(--radius);
   box-shadow: var(--shadow-sm);
   padding: 10px;
-  overflow: hidden;
+  width: fit-content;
+  max-width: 100%;
+  margin-inline: auto;
 }
 .kana-table {
   display: grid;
   grid-template-columns: 54px repeat(5, minmax(0, 1fr));
-  grid-auto-rows: 88px;
-  max-width: 660px;
+  grid-auto-rows: 84px;
+  max-width: 560px;
   margin-inline: auto;
   gap: 1px;
   background: var(--line);
   border-radius: 10px;
   overflow: hidden;
 }
-.kana-table.cols-3 { grid-template-columns: 54px repeat(3, minmax(0, 1fr)); max-width: 560px; grid-auto-rows: 78px; }
+.kana-table.cols-3 { grid-template-columns: 54px repeat(3, minmax(0, 1fr)); max-width: 430px; grid-auto-rows: 80px; }
 .kt-head {
   display: grid; place-items: center;
   padding: 7px 2px 8px;
@@ -356,12 +358,15 @@ main { position: relative; z-index: 1; padding: 34px 0 96px; }
 .kana-cell .glyph {
   position: relative;
   font-family: var(--jp);
-  font-size: clamp(20px, 3.1vw, 27px);
+  font-size: 26px;
   font-weight: 500;
   line-height: 1.18;
   color: var(--ink);
   transition: color .2s;
 }
+.kana-table.one { grid-auto-rows: 68px; }
+.kana-table.one .glyph { font-size: 32px; }
+.kana-table.two .glyph { font-size: 25px; }
 .kana-cell .glyph.k { opacity: .62; }
 .kana-cell .glyph.is-learned { color: var(--indigo); }
 .kana-cell .glyph.is-learned::after {
@@ -808,13 +813,16 @@ main { position: relative; z-index: 1; padding: 34px 0 96px; }
   .stat-side .row { flex: 0 1 auto; }
 
   .table-card { padding: 6px; border-radius: 15px; }
-  .kana-table { grid-template-columns: 34px repeat(5, minmax(0, 1fr)); grid-auto-rows: 62px; max-width: none; }
-  .kana-table.cols-3 { grid-template-columns: 30px repeat(3, minmax(0, 1fr)); grid-auto-rows: 60px; }
+  .kana-table { grid-template-columns: 34px repeat(5, minmax(0, 1fr)); grid-auto-rows: 66px; max-width: none; }
+  .kana-table.cols-3 { grid-template-columns: 30px repeat(3, minmax(0, 1fr)); grid-auto-rows: 66px; max-width: none; }
+  .kana-table.one { grid-auto-rows: 54px; }
+  .kana-table.two { grid-auto-rows: 66px; }
   .kt-rowlabel { font-size: 9.5px; writing-mode: vertical-rl; letter-spacing: -.06em; }
   .pad-guide { font-size: 160px; }
   .pad-guide[data-long="1"] { font-size: 104px; }
   .kana-cell { padding: 3px 0; }
-  .kana-cell .glyph { font-size: clamp(18px, 5.6vw, 24px); }
+  .kana-table.one .glyph { font-size: 22px; }
+  .kana-table.two .glyph { font-size: 17px; }
   .kana-cell .romaji { font-size: 8.5px; }
   .kana-cell .ord { display: none; }
 
