@@ -342,8 +342,9 @@
     fillModal(true);
     modalEl.querySelector('.modal-panel').scrollTop = 0;
     setTimeout(() => { sizePad(); }, 30);
-    const closeBtn = modalEl.querySelector('.modal-nav [data-act="close"]');
-    if (closeBtn) closeBtn.focus({ preventScroll: true });
+    const panel = modalEl.querySelector('.modal-panel');
+    panel.setAttribute('tabindex', '-1');
+    if (panel) panel.focus({ preventScroll: true });
   }
 
   function fillModal(clearPad) {
