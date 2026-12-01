@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>카나노트 — 히라가나·카타카나 암기</title>
-<meta name="description" content="히라가나·카타카나 46자를 암기 스토리, 따라쓰기, 발음, 플래시카드, 퀴즈, 짝짓기로 익히는 학습 노트.">
+<meta name="description" content="히라가나·카타카나 46자를 그림 연상, 획순 애니메이션, 따라쓰기, 발음, 플래시카드, 퀴즈, 짝짓기로 익히는 학습 노트.">
 <meta name="theme-color" content="#f6f1e6">
 <meta name="color-scheme" content="light dark">
 <meta property="og:title" content="카나노트 — 히라가나·카타카나 암기">
-<meta property="og:description" content="오십음도 · 암기 스토리 · 따라쓰기 · 발음 · 플래시카드 · 퀴즈 · 짝짓기">
+<meta property="og:description" content="오십음도 · 그림 연상 · 획순 보기 · 따라쓰기 · 발음 · 카드 학습 · 퀴즈 · 짝짓기">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%23bf4438'/%3E%3Ctext x='32' y='47' font-size='42' text-anchor='middle' fill='%23fff8f0' font-family='serif'%3E%E3%81%82%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -16,6 +16,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Noto+Sans+KR:wght@400;500;700&family=Shippori+Mincho:wght@600;700&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="style.css">
+<script>window.__errs=[];addEventListener('error',function(e){window.__errs.push(String((e&&e.message)||e))});addEventListener('unhandledrejection',function(e){window.__errs.push('promise: '+String(e&&e.reason))});</script>
 </head>
 <body>
 <div class="grain" aria-hidden="true"></div>
@@ -35,15 +36,19 @@
       </button>
       <button class="tab" role="tab" aria-selected="false" data-view="cards">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="3" width="13" height="16" rx="2.5"/><path d="M9 6.5h7M4.5 7.5v11A2.5 2.5 0 0 0 7 21h9"/></svg>
-        <span>플래시카드</span>
+        <span>카드 학습</span>
       </button>
       <button class="tab" role="tab" aria-selected="false" data-view="quiz">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.4 9.2a2.7 2.7 0 1 1 3.9 2.5c-.8.4-1.3 1-1.3 1.9"/><circle cx="12" cy="17.2" r=".9" fill="currentColor" stroke="none"/></svg>
-        <span>퀴즈</span>
+        <span>실전 퀴즈</span>
       </button>
       <button class="tab" role="tab" aria-selected="false" data-view="match">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="7.5" height="7.5" rx="1.6"/><rect x="13.5" y="12.5" width="7.5" height="7.5" rx="1.6"/><path d="M13.5 7.7h5.2M16.9 5.2l2.6 2.5-2.6 2.5M10.5 16.2H5.3M8.1 13.7 5.5 16.2l2.6 2.5"/></svg>
         <span>짝짓기</span>
+      </button>
+      <button class="tab" role="tab" aria-selected="false" data-view="confuse">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18 8.6 6h1.2L14 18"/><path d="M6.2 14h6"/><path d="M14.4 18.2c2.6.6 4.6-.6 4.6-2.6 0-2.4-3.4-2.2-4.6-4.2-.8-1.4.2-3 2.2-3.2 1 0 1.8.3 2.4.8"/></svg>
+        <span>헷갈리는 글자</span>
       </button>
     </nav>
 
@@ -52,6 +57,7 @@
         <span class="mp"><b id="hdrH">0%</b><small>히라</small></span>
         <span class="mp-sep" aria-hidden="true"></span>
         <span class="mp"><b id="hdrK">0%</b><small>카타</small></span>
+        <span class="mp-bars" aria-hidden="true"><i class="b-h" id="hdrBarH"></i><i class="b-k" id="hdrBarK"></i></span>
       </div>
       <button class="icon-btn" id="themeBtn" type="button" aria-label="라이트·다크 테마 전환">
         <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14.2A8.6 8.6 0 0 1 9.8 3.5 8.6 8.6 0 1 0 20.5 14.2Z"/></svg>
@@ -68,7 +74,7 @@
     <div class="view-head">
       <div>
         <h1><span class="accent">あ</span>오십음도</h1>
-        <p>글자를 누르면 암기 스토리 · 따라쓰기 · 발음이 열립니다.</p>
+        <p>글자를 누르면 그림 연상 · 획순 · 따라쓰기 · 발음이 열립니다.</p>
       </div>
       <div class="head-note">청음 46 · 탁음 25 · 요음 33</div>
     </div>
@@ -93,17 +99,18 @@
     </div>
     <div class="table-hint">
       <span><span class="dot-mark" aria-hidden="true"></span>외운 글자</span>
-      <span>표 안의 글자를 눌러 암기 스토리를 확인하세요</span>
+      <span>표 안의 글자를 눌러 그림 연상과 획순을 확인하세요</span>
     </div>
   </section>
 
-  <!-- ================= 플래시카드 ================= -->
-  <section class="view" id="view-cards" role="tabpanel" aria-label="플래시카드">
+  <!-- ================= 카드 학습 ================= -->
+  <section class="view" id="view-cards" role="tabpanel" aria-label="카드 학습">
     <div class="view-head">
       <div>
-        <h1><span class="accent">か</span>플래시카드</h1>
-        <p>카드를 뒤집어 발음과 암기 스토리를 확인하고, 외운 것만 골라내세요.</p>
+        <h1><span class="accent">か</span>카드 학습</h1>
+        <p>뒤집으면 그림 연상과 획순이 나옵니다. 좌우로 밀거나 화살표로 넘기세요.</p>
       </div>
+      <div class="head-note" id="fcHeadNote">그림 47 · 획순 92</div>
     </div>
 
     <div class="toolbar">
@@ -117,22 +124,29 @@
         <button type="button" data-value="new">미암기</button>
         <button type="button" data-value="wrong">오답노트</button>
       </div>
+      <div class="seg" data-seg="fcKata" role="group" aria-label="카타카나 구분" id="fcKataSeg" hidden>
+        <button type="button" data-value="all" class="is-on">전체</button>
+        <button type="button" data-value="known" id="fcKataKnown">이미 아는</button>
+        <button type="button" data-value="fresh" id="fcKataFresh">새로 외울</button>
+      </div>
       <select class="select" id="fcRow" aria-label="행 선택"></select>
+      <label class="switch auto-switch"><input type="checkbox" id="fcAuto" checked> 자동 발음</label>
     </div>
 
     <div id="fcBody"></div>
 
     <div class="fc-foot">
       <span id="fcCount">– / –</span>
+      <span class="fc-foot-hint">← → 키로도 넘길 수 있어요</span>
       <button class="link" id="fcRestart" type="button">섞어서 다시</button>
     </div>
   </section>
 
-  <!-- ================= 퀴즈 ================= -->
-  <section class="view" id="view-quiz" role="tabpanel" aria-label="퀴즈">
+  <!-- ================= 실전 퀴즈 ================= -->
+  <section class="view" id="view-quiz" role="tabpanel" aria-label="실전 퀴즈">
     <div class="view-head">
       <div>
-        <h1><span class="accent">く</span>퀴즈</h1>
+        <h1><span class="accent">く</span>실전 퀴즈</h1>
         <p>10문제씩 풀고, 틀린 글자는 자동으로 오답노트에 쌓입니다.</p>
       </div>
     </div>
@@ -228,6 +242,31 @@
     <div class="panel" id="matchResult" hidden></div>
   </section>
 
+  <!-- ================= 헷갈리는 글자 ================= -->
+  <section class="view" id="view-confuse" role="tabpanel" aria-label="헷갈리는 글자">
+    <div class="view-head">
+      <div>
+        <h1><span class="accent">ツ</span>헷갈리는 글자</h1>
+        <p>비슷하게 생긴 글자를 묶어서 비교합니다. 글자를 누르면 획순까지 확인할 수 있어요.</p>
+      </div>
+      <div class="head-note" id="confuseNote">6개 그룹 · 3일 플랜</div>
+    </div>
+
+    <div class="traps" id="traps"></div>
+    <div class="confuse-list" id="confuseList"></div>
+
+    <div class="plan-card">
+      <div class="plan-head">
+        <div>
+          <h3>3일 완성 플랜</h3>
+          <p>하루 20~30분, 순서대로 체크해 보세요.</p>
+        </div>
+        <div class="plan-progress"><b id="planPct">0%</b><span id="planCount">0 / 6</span></div>
+      </div>
+      <ul class="plan-list" id="planList"></ul>
+    </div>
+  </section>
+
   <footer class="site-foot">
     <span>만든 기록은 이 브라우저에만 저장됩니다 · <span class="jp lang-note">ひらがな · カタカナ</span></span>
     <span class="jp">かなノート</span>
@@ -273,22 +312,37 @@
 
       <div class="modal-right">
         <div class="block">
+          <h4>그림 연상</h4>
+          <div class="art-card" id="artCard" data-char="あ">
+            <div class="art-inner" id="artInner"></div>
+            <div class="art-tools">
+              <button class="art-btn" type="button" data-art="stroke">▶ 획순</button>
+              <button class="art-btn" type="button" data-art="overlay">글자 겹치기</button>
+            </div>
+          </div>
+          <p class="art-hook" id="artHook"></p>
+        </div>
+
+        <div class="block">
           <h4>암기 스토리</h4>
           <p class="mnemonic" id="modalMnemonic"></p>
           <p class="note-line" id="modalNote" hidden></p>
         </div>
 
         <div class="block">
-          <h4>따라쓰기</h4>
+          <h4>따라쓰기 <span class="h4-aside" id="strokeMetaText"></span></h4>
           <div class="pad-wrap" id="padWrap">
             <span class="pad-guide" id="padGuide" aria-hidden="true">あ</span>
+            <svg class="pad-motion" id="padMotion" viewBox="0 0 200 200" preserveAspectRatio="xMidYMid meet" aria-hidden="true"></svg>
             <canvas id="padCanvas" aria-label="글자 따라쓰기 캔버스"></canvas>
           </div>
           <div class="pad-tools">
+            <button type="button" data-act="stroke">▶ 획순 보기</button>
             <button type="button" data-act="undo">되돌리기</button>
             <button type="button" data-act="clear">지우기</button>
             <label class="switch"><input type="checkbox" id="padGuideToggle" checked> 가이드 글자</label>
           </div>
+          <p class="pad-hint" id="strokeHint" hidden></p>
         </div>
 
         <div class="block">
@@ -303,6 +357,9 @@
 <div class="toast-layer" id="toasts" aria-live="polite"></div>
 
 <script src="data.js"></script>
+<script src="extras.js"></script>
+<script src="strokes.js"></script>
+<script src="illustrations.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
