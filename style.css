@@ -1105,6 +1105,7 @@ main { position: relative; z-index: 1; padding: 34px 0 96px; }
 
 @media (max-width: 400px) {
   .kana-cell .glyph { font-size: 18px; }
+  .seg { flex-wrap: wrap; }
   .seg button { padding: 0 9px; font-size: 12px; }
   .q-opt .kana { font-size: 22px; }
   .traps { grid-template-columns: 1fr; }
