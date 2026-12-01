@@ -120,6 +120,8 @@ a { color: inherit; }
 .topbar-in {
   display: flex; align-items: center; gap: 14px;
   height: 70px;
+  width: min(1060px, 100% - 32px);
+  margin-inline: auto;
 }
 
 .brand { display: flex; align-items: center; gap: 11px; text-decoration: none; flex: none; }
