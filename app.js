@@ -965,7 +965,7 @@
   function renderQuizSetupHint() {
     var wrongN = Object.keys(S.wrong).length;
     $('#quizReady').textContent = '문제 10개 · 4지선다 · 오답노트 ' + wrongN + '자';
-    $('#quizScriptRow').style.display = S.prefs.quizMode === 'hira2kata' ? 'none' : '';
+    $('#quizScriptRow').style.display = (S.prefs.quizMode === 'hira2kata' || S.prefs.quizMode === 'word') ? 'none' : '';
   }
 
   function makeQuestion(entry, mode, script) {
@@ -1002,6 +1002,29 @@
         options: shuffle(opts2).map(function (v) { return { v: v, kana: true }; }),
         answer: ans2,
         answerDisplay: ans2
+      };
+    }
+
+    if (mode === 'word') {
+      var exs = entry.ex && entry.ex.length ? entry.ex : [['', '', '']];
+      var ex = exs[Math.floor(Math.random() * exs.length)];
+      var meanings = [ex[2]];
+      shuffle(pool).forEach(function (c) {
+        if (meanings.length >= 4) return;
+        (c.ex || []).forEach(function (e2) {
+          if (meanings.length < 4 && meanings.indexOf(e2[2]) === -1) meanings.push(e2[2]);
+        });
+      });
+      return {
+        entry: entry,
+        label: '이 단어의 뜻은?',
+        prompt: ex[0],
+        isText: false,
+        klass: 'word',
+        options: shuffle(meanings).map(function (v) { return { v: v, kana: false }; }),
+        answer: ex[2],
+        answerDisplay: ex[0] + ' = ' + ex[2],
+        answerExtra: ex[1]
       };
     }
 
@@ -1056,6 +1079,7 @@
     var main = $('#qMain');
     main.textContent = q.prompt;
     main.classList.toggle('text', !!q.isText);
+    main.classList.toggle('word', q.klass === 'word');
     $('#qLabel').textContent = q.label;
     $('#qSub').textContent = q.entry.row + (q.entry.type === 'yoon' ? ' · 요음' : q.entry.type === 'dakuon' ? ' · 탁음' : '');
     $('#qFeedback').textContent = '';
