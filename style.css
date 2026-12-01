@@ -320,7 +320,7 @@ main { position: relative; z-index: 1; padding: 34px 0 96px; }
   border-radius: 10px;
   overflow: hidden;
 }
-.kana-table.cols-3 { grid-template-columns: 54px repeat(3, minmax(0, 1fr)); max-width: 540px; grid-auto-rows: 84px; }
+.kana-table.cols-3 { grid-template-columns: 54px repeat(3, minmax(0, 1fr)); max-width: 540px; grid-auto-rows: 96px; }
 .kt-head {
   display: grid; place-items: center;
   padding: 7px 2px 8px;
@@ -360,12 +360,14 @@ main { position: relative; z-index: 1; padding: 34px 0 96px; }
   font-family: var(--mincho);
   font-size: 29px;
   font-weight: 600;
-  line-height: 1.02;
+  line-height: 1.08;
   color: var(--ink);
   transition: color .2s;
 }
 .kana-table.one { grid-auto-rows: 70px; }
 .kana-table.one .glyph { font-size: 34px; }
+.kana-table.two { grid-auto-rows: 90px; }
+.kana-table.cols-3.two { grid-auto-rows: 96px; }
 .kana-table.two .glyph { font-size: 29px; }
 .kana-cell .glyph.k { opacity: .7; }
 .kana-cell .glyph.is-learned { color: var(--indigo); }
@@ -830,9 +832,10 @@ main { position: relative; z-index: 1; padding: 34px 0 96px; }
 
   .table-card { padding: 6px; border-radius: 15px; }
   .kana-table { grid-template-columns: 34px repeat(5, minmax(0, 1fr)); grid-auto-rows: 66px; max-width: none; }
-  .kana-table.cols-3 { grid-template-columns: 30px repeat(3, minmax(0, 1fr)); grid-auto-rows: 66px; max-width: none; }
+  .kana-table.cols-3 { grid-template-columns: 30px repeat(3, minmax(0, 1fr)); grid-auto-rows: 76px; max-width: none; }
   .kana-table.one { grid-auto-rows: 54px; }
-  .kana-table.two { grid-auto-rows: 66px; }
+  .kana-table.two { grid-auto-rows: 70px; }
+  .kana-table.cols-3.two { grid-auto-rows: 76px; }
   .kt-rowlabel { font-size: 9px; letter-spacing: -.04em; }
   .pad-guide { font-size: 160px; }
   .pad-guide[data-long="1"] { font-size: 104px; }
