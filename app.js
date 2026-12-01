@@ -319,7 +319,7 @@
       s.classList.remove('is-playing');
     });
     if (strokeRun.btn) strokeLabel(strokeRun.btn, false);
-    if (strokeRun.meta && strokeRun.base) strokeRun.meta.textContent = strokeRun.base;
+    if (strokeRun.meta) strokeRun.meta.textContent = strokeRun.base || '';
     strokeRun = { svg: null, stop: null, timer: 0, btn: null, meta: null, base: '' };
   }
 
@@ -547,7 +547,7 @@
       padStrokeBtn.hidden = !has;
       strokeLabel(padStrokeBtn, false);
     }
-    $('#strokeMetaText').textContent = STROKE.count(ch) ? (STROKE.count(ch) + '획') : '';
+    $('#strokeMetaText').textContent = '';
 
     /* 외웠어요 */
     var learned = isLearned(e.id, sc);
