@@ -1460,8 +1460,10 @@
   if (X.kataGroup) {
     var known = K.seion.filter(function (e) { return (X.kataGroup[e.k] || 'new') !== 'new'; }).length;
     var fresh = K.seion.length - known;
-    $('#fcKataKnown').textContent = '이미 아는 ' + known;
-    $('#fcKataFresh').textContent = '새로 외울 ' + fresh;
+    $('#fcKataKnown').textContent = '이미 아는 글자';
+    $('#fcKataFresh').textContent = '새로 외울 글자';
+    $('#fcKataKnown').title = known + '자';
+    $('#fcKataFresh').title = fresh + '자';
   }
   var strokeTotal = STROKE.paths ? Object.keys(STROKE.paths).length : 92;
   $('#fcHeadNote').textContent = '그림 ' + (ART.count || 47) + ' · 획순 ' + strokeTotal;
