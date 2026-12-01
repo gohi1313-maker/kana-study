@@ -265,6 +265,11 @@
     return out;
   }
 
+  /* 히라가나 → 가타카나 (행 이름 표시용) */
+  function toKatakana(str) {
+    return str.replace(/[\u3041-\u3096]/g, (c) => String.fromCharCode(c.charCodeAt(0) + 0x60));
+  }
+
   function cellHTML(e, script) {
     const wide = e.r.length >= 3 || e.h.length > 1;
     const aria = (script === 'k' ? e.k : e.h) + ', 발음 ' + e.ko;
@@ -281,6 +286,7 @@
     const rows = K.rows[set];
     const isYoon = set === 'yoon';
     const cols = isYoon ? 3 : 5;
+    const rowLabel = (r) => (script === 'k' ? toKatakana(r) : r);
 
     const table = $('#kanaTable');
     table.className = 'kana-table cols-' + cols + ' ' + (script === 'both' ? 'two' : 'one');
@@ -297,7 +303,7 @@
     }
 
     rows.forEach((row) => {
-      html += '<div class="kt-rowlabel">' + row + '</div>';
+      html += '<div class="kt-rowlabel">' + rowLabel(row) + '</div>';
       const cells = [];
       list.forEach((e) => { if (e.row === row) cells[e.col] = e; });
       for (let i = 0; i < cols; i++) {
