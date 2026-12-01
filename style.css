@@ -503,10 +503,58 @@ main { position: relative; z-index: 1; padding: 34px 0 96px; }
 .note-line { margin-top: 9px; font-size: 12.5px; color: var(--ink-soft); padding-left: 15px; }
 .note-line b { color: var(--shu); font-weight: 600; }
 
+/* 메인 CTA & 오십음도 원리 가이드 */
+.tab-main { color: var(--shu); font-weight: 700; }
+.tab-badge {
+  display: inline-block; font-style: normal; font-size: 10px; font-weight: 700;
+  padding: 1px 5px; border-radius: 99px; margin-left: 3px; vertical-align: middle;
+  background: color-mix(in srgb, var(--shu) 14%, transparent); color: var(--shu);
+}
+.tab-main.is-on .tab-badge { background: rgba(255,255,255,.22); color: #fff; }
+
+.chart-hero-row {
+  display: grid; grid-template-columns: 1fr; gap: 12px; margin-bottom: 16px;
+}
+.main-study-cta {
+  width: 100%; display: flex; align-items: center; gap: 14px;
+  padding: 16px 20px; border-radius: 16px; border: 1.5px solid color-mix(in srgb, var(--shu) 45%, transparent);
+  background: linear-gradient(135deg, var(--shu), color-mix(in srgb, var(--shu) 78%, #8b2016));
+  color: #fffaf4; text-align: left; cursor: pointer;
+  box-shadow: 0 8px 24px -10px color-mix(in srgb, var(--shu) 55%, transparent);
+  transition: transform .16s var(--ease), box-shadow .16s var(--ease);
+}
+.main-study-cta:hover { transform: translateY(-2px); box-shadow: 0 12px 28px -10px color-mix(in srgb, var(--shu) 68%, transparent); }
+.main-study-cta:active { transform: translateY(0); }
+.main-study-cta .cta-icon { font-size: 28px; line-height: 1; flex: none; }
+.main-study-cta .cta-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.main-study-cta .cta-text strong { font-size: 16.5px; font-weight: 700; letter-spacing: -.02em; }
+.main-study-cta .cta-text small { font-size: 12.5px; opacity: .9; }
+.main-study-cta .cta-arrow { font-size: 20px; font-weight: 700; flex: none; }
+
+.chart-guide {
+  background: var(--paper-2); border: 1px solid var(--line); border-radius: 14px;
+  padding: 12px 16px;
+}
+.chart-guide summary {
+  list-style: none; display: flex; align-items: center; justify-content: space-between;
+  cursor: pointer; font-size: 14px; font-weight: 700; color: var(--ink);
+}
+.chart-guide summary::-webkit-details-marker { display: none; }
+.chart-guide summary small { font-size: 11.5px; font-weight: 500; color: var(--ink-mute); }
+.chart-guide-body { margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--line); display: grid; gap: 6px; }
+.guide-row { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px; font-size: 13.5px; }
+.guide-label {
+  flex: none; font-size: 11.5px; font-weight: 700; padding: 2px 8px; border-radius: 99px;
+  background: color-mix(in srgb, var(--indigo) 12%, transparent); color: var(--indigo);
+}
+.guide-val b { color: var(--ink); }
+.guide-val em { font-style: normal; font-family: var(--jp); font-size: 12.5px; color: var(--ink-soft); }
+.guide-desc { margin: 2px 0 0; font-size: 12.5px; color: var(--ink-soft); }
+
 /* 그림 연상 카드 */
 .art-card {
   position: relative;
-  width: 288px; max-width: 100%;
+  width: 300px; max-width: 100%;
   margin-inline: auto;
   aspect-ratio: 1 / 1;
   border-radius: 18px;
@@ -709,9 +757,9 @@ main { position: relative; z-index: 1; padding: 34px 0 96px; }
 [data-theme="dark"] .fc-tap::before { animation: none; border-top-color: currentColor; opacity: .4; }
 @keyframes spin { to { transform: rotate(360deg); } }
 
-.fc-back .art-card { width: 210px; margin-top: 8px; flex: none; }
-.fc-back .art-tools { right: 5px; bottom: 5px; gap: 3px; flex-direction: column; align-items: stretch; }
-.fc-back .art-btn { padding: 4px 6px; font-size: 9.5px; text-align: center; }
+.fc-back .art-card { width: min(310px, 84%); margin-top: 8px; flex: none; }
+.fc-back .art-tools { right: 8px; bottom: 8px; gap: 5px; flex-direction: row; align-items: center; }
+.fc-back .art-btn { padding: 6px 10px; font-size: 11px; text-align: center; }
 .fc-hook {
   margin-top: 8px; font-size: 12.5px; line-height: 1.5; color: var(--ink-soft);
   text-align: center; max-width: 32ch;
@@ -1077,15 +1125,18 @@ main { position: relative; z-index: 1; padding: 34px 0 96px; }
   .modal-hint { display: none; }
   .pad-wrap { max-width: none; }
   .pad-tools { max-width: none; }
-  .art-card { width: min(268px, 82vw); }
+  .art-card { width: min(300px, 86vw); }
 
   .fc-stage { max-width: 100%; margin-top: 18px; }
   .fc-nav { width: 30px; height: 52px; font-size: 19px; }
   .fc-nav.prev { left: -6px; }
   .fc-nav.next { right: -6px; }
-  .fc-face { min-height: 320px; padding: 30px 16px 20px; }
-  .fc-back { padding: 28px 14px 16px; }
-  .fc-back .art-card { width: 158px; }
+  .fc-face { min-height: 360px; padding: 28px 16px 20px; }
+  .fc-back { padding: 26px 14px 18px; }
+  .fc-back .art-card { width: min(264px, 78vw); }
+  .tab-badge { display: none; }
+  .main-study-cta { padding: 14px 16px; gap: 12px; }
+  .main-study-cta .cta-text strong { font-size: 15px; }
   .fc-hook { font-size: 12px; }
   .fc-mnemonic { -webkit-line-clamp: 3; }
   .fc-actions { gap: 8px; }

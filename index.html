@@ -34,9 +34,9 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="2.5"/><path d="M3 9h18M9 3v18M15 3v18M3 15h18"/></svg>
         <span>오십음도</span>
       </button>
-      <button class="tab" role="tab" aria-selected="false" data-view="cards">
+      <button class="tab tab-main" role="tab" aria-selected="false" data-view="cards">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="3" width="13" height="16" rx="2.5"/><path d="M9 6.5h7M4.5 7.5v11A2.5 2.5 0 0 0 7 21h9"/></svg>
-        <span>카드 학습</span>
+        <span>카드 학습 <em class="tab-badge">메인</em></span>
       </button>
       <button class="tab" role="tab" aria-selected="false" data-view="quiz">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.4 9.2a2.7 2.7 0 1 1 3.9 2.5c-.8.4-1.3 1-1.3 1.9"/><circle cx="12" cy="17.2" r=".9" fill="currentColor" stroke="none"/></svg>
@@ -80,6 +80,35 @@
     </div>
 
     <div class="status" id="status"></div>
+
+    <div class="chart-hero-row">
+      <button class="main-study-cta" type="button" data-go="cards">
+        <span class="cta-icon" aria-hidden="true">🎴</span>
+        <span class="cta-text">
+          <strong>카드 학습 시작하기 · 그림 연상법</strong>
+          <small>큰 그림 카드 + 획순 + 발음으로 가장 빠르게 외우기</small>
+        </span>
+        <span class="cta-arrow" aria-hidden="true">→</span>
+      </button>
+
+      <details class="chart-guide" open>
+        <summary>
+          <span>💡 오십음도 한눈에 외우는 원리</span>
+          <small>접기 / 펼치기</small>
+        </summary>
+        <div class="chart-guide-body">
+          <div class="guide-row">
+            <span class="guide-label">모음 5개</span>
+            <span class="guide-val"><b>아 · 이 · 우 · 에 · 오</b> <em>(あ い う え お)</em></span>
+          </div>
+          <div class="guide-row">
+            <span class="guide-label">자음(행) 순서</span>
+            <span class="guide-val"><b>아 · 가 · 사 · 타 · 나 · 하 · 마 · 야 · 라 · 와</b> <em>(あかさたなはまやらわ)</em></span>
+          </div>
+          <p class="guide-desc">왼쪽 <b>행(자음)</b>과 위쪽 <b>단(모음)</b>을 조합해 읽어요. 예: <b>か행(k) + い단(i) = き(키)</b></p>
+        </div>
+      </details>
+    </div>
 
     <div class="toolbar">
       <div class="seg" data-seg="script" role="group" aria-label="문자 선택">
