@@ -787,6 +787,8 @@ main { position: relative; z-index: 1; padding: 34px 0 96px; }
 
 @media (max-width: 760px) {
   .wrap { width: calc(100% - 28px); }
+  /* backdrop-filter가 있으면 fixed 자식의 기준이 헤더가 되어 하단 탭이 위로 붙는다 */
+  .topbar { backdrop-filter: none; -webkit-backdrop-filter: none; background: var(--paper); }
   .topbar-in { height: 60px; gap: 12px; }
   .brand-copy em { display: none; }
   .brand-mark { width: 34px; height: 34px; font-size: 20px; border-radius: 9px; }
@@ -830,7 +832,7 @@ main { position: relative; z-index: 1; padding: 34px 0 96px; }
   .kana-table.cols-3 { grid-template-columns: 30px repeat(3, minmax(0, 1fr)); grid-auto-rows: 66px; max-width: none; }
   .kana-table.one { grid-auto-rows: 54px; }
   .kana-table.two { grid-auto-rows: 66px; }
-  .kt-rowlabel { font-size: 9.5px; writing-mode: vertical-rl; letter-spacing: -.06em; }
+  .kt-rowlabel { font-size: 9px; letter-spacing: -.04em; }
   .pad-guide { font-size: 160px; }
   .pad-guide[data-long="1"] { font-size: 104px; }
   .kana-cell { padding: 3px 0; }
