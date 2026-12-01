@@ -369,7 +369,7 @@ main { position: relative; z-index: 1; padding: 34px 0 96px; }
 .kana-table.two { grid-auto-rows: 90px; }
 .kana-table.cols-3.two { grid-auto-rows: 96px; }
 .kana-table.two .glyph { font-size: 29px; }
-.kana-cell .glyph.k { opacity: .7; }
+.kana-cell .glyph.k { opacity: .8; }
 .kana-cell .glyph.is-learned { color: var(--indigo); }
 .kana-cell .glyph.is-learned::after {
   content: ""; position: absolute; top: -.1em; right: -.42em;
@@ -383,7 +383,7 @@ main { position: relative; z-index: 1; padding: 34px 0 96px; }
   text-transform: uppercase;
   line-height: 1;
 }
-.kana-cell.wide .romaji { font-size: 8.5px; letter-spacing: 0; }
+.kana-cell.wide .romaji { font-size: 9.5px; letter-spacing: 0; }
 .kana-cell .ord {
   position: absolute; top: 4px; left: 6px;
   font-size: 8px; color: var(--ink-mute); opacity: .5;
