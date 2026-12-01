@@ -326,12 +326,12 @@ main { position: relative; z-index: 1; padding: 34px 0 96px; }
   padding: 7px 2px 8px;
   background: var(--paper-2);
   font-family: var(--jp);
-  font-size: 10.5px; letter-spacing: .12em;
-  color: var(--ink-mute);
+  font-size: 11px; letter-spacing: .12em;
+  color: var(--ink-soft);
   text-transform: uppercase;
   font-weight: 600;
 }
-.kt-head small { display: block; font-family: var(--kr); font-size: 9px; letter-spacing: 0; opacity: .7; margin-top: 1px; }
+.kt-head small { display: block; font-family: var(--kr); font-size: 9.5px; letter-spacing: 0; opacity: .75; margin-top: 2px; font-weight: 500; }
 .kt-rowlabel {
   display: flex; align-items: center; justify-content: center;
   background: var(--paper-2);
@@ -345,7 +345,7 @@ main { position: relative; z-index: 1; padding: 34px 0 96px; }
   position: relative;
   display: flex; flex-direction: column; align-items: center; justify-content: center;
   gap: 0;
-  padding: 4px 2px;
+  padding: 7px 2px 5px;
   border: 0;
   background: var(--paper-2);
   cursor: pointer;
@@ -358,16 +358,16 @@ main { position: relative; z-index: 1; padding: 34px 0 96px; }
 .kana-cell .glyph {
   position: relative;
   font-family: var(--mincho);
-  font-size: 26px;
+  font-size: 29px;
   font-weight: 600;
-  line-height: 1.18;
+  line-height: 1.02;
   color: var(--ink);
   transition: color .2s;
 }
 .kana-table.one { grid-auto-rows: 70px; }
-.kana-table.one .glyph { font-size: 38px; }
-.kana-table.two .glyph { font-size: 30px; }
-.kana-cell .glyph.k { opacity: .62; }
+.kana-table.one .glyph { font-size: 34px; }
+.kana-table.two .glyph { font-size: 29px; }
+.kana-cell .glyph.k { opacity: .7; }
 .kana-cell .glyph.is-learned { color: var(--indigo); }
 .kana-cell .glyph.is-learned::after {
   content: ""; position: absolute; top: -.1em; right: -.42em;
