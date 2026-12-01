@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>카나노트 — 히라가나·카타카나 암기</title>
+<meta name="description" content="히라가나·카타카나 46자를 암기 스토리, 따라쓰기, 발음, 플래시카드, 퀴즈, 짝짓기로 익히는 학습 노트.">
+<meta name="theme-color" content="#f6f1e6">
+<meta name="color-scheme" content="light dark">
+<meta property="og:title" content="카나노트 — 히라가나·카타카나 암기">
+<meta property="og:description" content="오십음도 · 암기 스토리 · 따라쓰기 · 발음 · 플래시카드 · 퀴즈 · 짝짓기">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%23bf4438'/%3E%3Ctext x='32' y='47' font-size='42' text-anchor='middle' fill='%23fff8f0' font-family='serif'%3E%E3%81%82%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Noto+Sans+KR:wght@400;500;700&family=Shippori+Mincho:wght@600;700&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="#chart" data-go="chart">
+      <span class="brand-mark" aria-hidden="true">あ</span>
+      <span class="brand-copy"><strong>카나노트</strong><em>KANA NOTE</em></span>
+    </a>
+
+    <nav class="tabs" role="tablist" aria-label="학습 메뉴">
+      <button class="tab is-on" role="tab" aria-selected="true" data-view="chart">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="2.5"/><path d="M3 9h18M9 3v18M15 3v18M3 15h18"/></svg>
+        <span>오십음도</span>
+      </button>
+      <button class="tab" role="tab" aria-selected="false" data-view="cards">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="3" width="13" height="16" rx="2.5"/><path d="M9 6.5h7M4.5 7.5v11A2.5 2.5 0 0 0 7 21h9"/></svg>
+        <span>플래시카드</span>
+      </button>
+      <button class="tab" role="tab" aria-selected="false" data-view="quiz">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.4 9.2a2.7 2.7 0 1 1 3.9 2.5c-.8.4-1.3 1-1.3 1.9"/><circle cx="12" cy="17.2" r=".9" fill="currentColor" stroke="none"/></svg>
+        <span>퀴즈</span>
+      </button>
+      <button class="tab" role="tab" aria-selected="false" data-view="match">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="7.5" height="7.5" rx="1.6"/><rect x="13.5" y="12.5" width="7.5" height="7.5" rx="1.6"/><path d="M13.5 7.7h5.2M16.9 5.2l2.6 2.5-2.6 2.5M10.5 16.2H5.3M8.1 13.7 5.5 16.2l2.6 2.5"/></svg>
+        <span>짝짓기</span>
+      </button>
+    </nav>
+
+    <div class="topbar-side">
+      <div class="mini-progress" title="청음 46자 기준 암기율">
+        <span class="mp"><b id="hdrH">0%</b><small>히라</small></span>
+        <span class="mp-sep" aria-hidden="true"></span>
+        <span class="mp"><b id="hdrK">0%</b><small>카타</small></span>
+      </div>
+      <button class="icon-btn" id="themeBtn" type="button" aria-label="라이트·다크 테마 전환">
+        <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14.2A8.6 8.6 0 0 1 9.8 3.5 8.6 8.6 0 1 0 20.5 14.2Z"/></svg>
+        <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M4.4 4.4l1.6 1.6M18 18l1.6 1.6M2.6 12h2.2M19.2 12h2.2M4.4 19.6 6 18M18 6l1.6-1.6"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap" id="main">
+
+  <!-- ================= 오십음도 ================= -->
+  <section class="view is-on" id="view-chart" role="tabpanel" aria-label="오십음도">
+    <div class="view-head">
+      <div>
+        <h1><span class="accent">あ</span>오십음도</h1>
+        <p>글자를 누르면 암기 스토리 · 따라쓰기 · 발음이 열립니다.</p>
+      </div>
+      <div class="head-note">청음 46 · 탁음 25 · 요음 33</div>
+    </div>
+
+    <div class="status" id="status"></div>
+
+    <div class="toolbar">
+      <div class="seg" data-seg="script" role="group" aria-label="문자 선택">
+        <button type="button" data-value="h">히라가나</button>
+        <button type="button" data-value="k">カタカナ</button>
+        <button type="button" data-value="both" class="is-on">함께</button>
+      </div>
+      <div class="seg" data-seg="set" role="group" aria-label="글자 범위">
+        <button type="button" data-value="seion" class="is-on">청음 46</button>
+        <button type="button" data-value="dakuon">탁음·반탁음</button>
+        <button type="button" data-value="yoon">요음</button>
+      </div>
+    </div>
+
+    <div class="table-card">
+      <div class="kana-table" id="kanaTable"></div>
+    </div>
+    <div class="table-hint">
+      <span><span class="dot-mark" aria-hidden="true"></span>외운 글자</span>
+      <span>표 안의 글자를 눌러 암기 스토리를 확인하세요</span>
+    </div>
+  </section>
+
+  <!-- ================= 플래시카드 ================= -->
+  <section class="view" id="view-cards" role="tabpanel" aria-label="플래시카드">
+    <div class="view-head">
+      <div>
+        <h1><span class="accent">か</span>플래시카드</h1>
+        <p>카드를 뒤집어 발음과 암기 스토리를 확인하고, 외운 것만 골라내세요.</p>
+      </div>
+    </div>
+
+    <div class="toolbar">
+      <div class="seg" data-seg="fcScript" role="group" aria-label="문자 선택">
+        <button type="button" data-value="h" class="is-on">히라가나</button>
+        <button type="button" data-value="k">카타카나</button>
+        <button type="button" data-value="both">둘 다</button>
+      </div>
+      <div class="seg" data-seg="fcFilter" role="group" aria-label="카드 범위">
+        <button type="button" data-value="all" class="is-on">전체</button>
+        <button type="button" data-value="new">미암기</button>
+        <button type="button" data-value="wrong">오답노트</button>
+      </div>
+      <select class="select" id="fcRow" aria-label="행 선택"></select>
+    </div>
+
+    <div id="fcBody"></div>
+
+    <div class="fc-foot">
+      <span id="fcCount">– / –</span>
+      <button class="link" id="fcRestart" type="button">섞어서 다시</button>
+    </div>
+  </section>
+
+  <!-- ================= 퀴즈 ================= -->
+  <section class="view" id="view-quiz" role="tabpanel" aria-label="퀴즈">
+    <div class="view-head">
+      <div>
+        <h1><span class="accent">く</span>퀴즈</h1>
+        <p>10문제씩 풀고, 틀린 글자는 자동으로 오답노트에 쌓입니다.</p>
+      </div>
+    </div>
+
+    <div class="panel" id="quizSetup">
+      <div class="setup-row">
+        <span class="setup-label">문제 유형</span>
+        <div class="seg" data-seg="quizMode" role="group" aria-label="문제 유형">
+          <button type="button" data-value="kana2sound" class="is-on">글자 → 발음</button>
+          <button type="button" data-value="sound2kana">발음 → 글자</button>
+          <button type="button" data-value="hira2kata">히라 ↔ 카타</button>
+        </div>
+      </div>
+      <div class="setup-row" id="quizScriptRow">
+        <span class="setup-label">글자</span>
+        <div class="seg" data-seg="quizScript" role="group" aria-label="퀴즈 문자">
+          <button type="button" data-value="h" class="is-on">히라가나</button>
+          <button type="button" data-value="k">카타카나</button>
+        </div>
+      </div>
+      <div class="setup-row">
+        <span class="setup-label">범위</span>
+        <div class="seg" data-seg="quizScope" role="group" aria-label="퀴즈 범위">
+          <button type="button" data-value="seion" class="is-on">청음 46</button>
+          <button type="button" data-value="all">전체 (탁음·요음 포함)</button>
+        </div>
+      </div>
+      <div class="quiz-start-row">
+        <button class="btn primary big" id="quizStart" type="button">퀴즈 시작</button>
+        <p class="hint" id="quizReady"></p>
+      </div>
+    </div>
+
+    <div class="panel" id="quizPlay" hidden>
+      <div class="quiz-top">
+        <span class="q-count" id="qCount">1 / 10</span>
+        <span class="q-progress"><i id="qBar" style="width:0%"></i></span>
+        <span class="q-streak" id="qStreak">연속 0</span>
+      </div>
+      <div class="q-card">
+        <span class="q-label" id="qLabel">이 글자의 발음은?</span>
+        <div class="q-main" id="qMain">あ</div>
+        <div class="q-sub" id="qSub"></div>
+      </div>
+      <div class="q-options" id="qOptions"></div>
+      <p class="q-feedback" id="qFeedback"></p>
+    </div>
+
+    <div class="panel" id="quizResult" hidden></div>
+  </section>
+
+  <!-- ================= 짝짓기 ================= -->
+  <section class="view" id="view-match" role="tabpanel" aria-label="짝짓기">
+    <div class="view-head">
+      <div>
+        <h1><span class="accent">ま</span>짝짓기</h1>
+        <p>같은 글자의 짝을 찾아 지우세요. 연속으로 맞히면 콤보가 쌓입니다.</p>
+      </div>
+    </div>
+
+    <div class="panel" id="matchSetup">
+      <div class="setup-row">
+        <span class="setup-label">짝 종류</span>
+        <div class="seg" data-seg="matchMode" role="group" aria-label="짝 종류">
+          <button type="button" data-value="hira2kata" class="is-on">히라 ↔ 카타</button>
+          <button type="button" data-value="hira2sound">히라 ↔ 발음</button>
+        </div>
+      </div>
+      <div class="setup-row">
+        <span class="setup-label">판 크기</span>
+        <div class="seg" data-seg="matchPairs" role="group" aria-label="판 크기">
+          <button type="button" data-value="6" class="is-on">6쌍 (12장)</button>
+          <button type="button" data-value="8">8쌍 (16장)</button>
+          <button type="button" data-value="10">10쌍 (20장)</button>
+        </div>
+      </div>
+      <div class="quiz-start-row">
+        <button class="btn primary big" id="matchStart" type="button">게임 시작</button>
+        <p class="hint" id="matchBest" style="margin:0"></p>
+      </div>
+    </div>
+
+    <div id="matchPlay" hidden>
+      <div class="match-hud">
+        <span class="hud-item">시간 <b id="mTime">0.0</b>초</span>
+        <span class="hud-item">콤보 <b id="mCombo">0</b></span>
+        <span class="hud-item hud-right">남은 짝 <b id="mLeft">6</b></span>
+        <button class="link" id="matchQuit" type="button">그만두기</button>
+      </div>
+      <div class="board" id="board"></div>
+    </div>
+
+    <div class="panel" id="matchResult" hidden></div>
+  </section>
+
+  <footer class="site-foot">
+    <span>만든 기록은 이 브라우저에만 저장됩니다 · <span class="jp lang-note">ひらがな · カタカナ</span></span>
+    <span class="jp">かなノート</span>
+  </footer>
+</main>
+
+<!-- ================= 글자 상세 모달 ================= -->
+<div class="modal" id="kanaModal" hidden>
+  <div class="modal-backdrop" data-act="close"></div>
+  <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="modalKana">
+    <div class="modal-head">
+      <span class="modal-row" id="modalRow">あ行</span>
+      <div class="modal-nav">
+        <button type="button" data-act="prev" aria-label="이전 글자" title="이전 글자 (←)">‹</button>
+        <button type="button" data-act="next" aria-label="다음 글자" title="다음 글자 (→)">›</button>
+        <button type="button" data-act="close" aria-label="닫기" title="닫기 (Esc)">✕</button>
+      </div>
+    </div>
+    <div class="modal-body">
+      <div class="modal-left">
+        <div class="seg small" data-seg="modalScript" role="group" aria-label="문자 선택">
+          <button type="button" data-value="h">히라가나</button>
+          <button type="button" data-value="k">카타카나</button>
+        </div>
+        <div class="big-kana" id="modalKana">あ</div>
+        <div class="meta-row">
+          <span class="romaji-big" id="modalRomaji">a</span>
+          <span class="ko-big" id="modalKo">아</span>
+        </div>
+        <div class="speak-row">
+          <button class="btn ghost" type="button" data-act="speak" data-rate="1">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5.5 6.5 9H3.5v6h3L11 18.5V5.5Z"/><path d="M15 9.2a4 4 0 0 1 0 5.6M17.6 6.6a7.6 7.6 0 0 1 0 10.8"/></svg>
+            보통
+          </button>
+          <button class="btn ghost" type="button" data-act="speak" data-rate="0.55">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5.5 6.5 9H3.5v6h3L11 18.5V5.5Z"/><path d="M15.4 10.2a2.6 2.6 0 0 1 0 3.6"/></svg>
+            느리게
+          </button>
+        </div>
+        <button class="btn learned-btn" id="modalLearned" type="button" data-act="learned">외웠어요</button>
+      </div>
+
+      <div class="modal-right">
+        <div class="block">
+          <h4>암기 스토리</h4>
+          <p class="mnemonic" id="modalMnemonic"></p>
+          <p class="note-line" id="modalNote" hidden></p>
+        </div>
+
+        <div class="block">
+          <h4>따라쓰기</h4>
+          <div class="pad-wrap" id="padWrap">
+            <span class="pad-guide" id="padGuide" aria-hidden="true">あ</span>
+            <canvas id="padCanvas" aria-label="글자 따라쓰기 캔버스"></canvas>
+          </div>
+          <div class="pad-tools">
+            <button type="button" data-act="undo">되돌리기</button>
+            <button type="button" data-act="clear">지우기</button>
+            <label class="switch"><input type="checkbox" id="padGuideToggle" checked> 가이드 글자</label>
+          </div>
+        </div>
+
+        <div class="block">
+          <h4>예시 단어</h4>
+          <ul class="examples" id="modalEx"></ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast-layer" id="toasts" aria-live="polite"></div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
