@@ -849,27 +849,29 @@
     }, 330);
   }
 
+  var fcDrag = { x: 0, y: 0, on: false };
+
+  document.addEventListener('pointerup', function (ev) {
+    if (!fcDrag.on) return;
+    fcDrag.on = false;
+    var dx = ev.clientX - fcDrag.x;
+    var dy = ev.clientY - fcDrag.y;
+    if (Math.abs(dx) > 46 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+      fc.suppressClick = true;
+      setTimeout(function () { fc.suppressClick = false; }, 380);
+      goCard(dx < 0 ? 1 : -1);
+    }
+  });
+  document.addEventListener('pointercancel', function () { fcDrag.on = false; });
+
   function bindStage() {
     var stage = $('#fcStage');
     var cardEl = $('#flashcard');
     if (!stage || !cardEl) return;
 
-    var swipe = { x: 0, y: 0, on: false };
-
     stage.addEventListener('pointerdown', function (ev) {
       if (ev.target.closest('[data-art], button')) return;
-      swipe = { x: ev.clientX, y: ev.clientY, on: true };
-    });
-    stage.addEventListener('pointerup', function (ev) {
-      if (!swipe.on) return;
-      swipe.on = false;
-      var dx = ev.clientX - swipe.x;
-      var dy = ev.clientY - swipe.y;
-      if (Math.abs(dx) > 46 && Math.abs(dx) > Math.abs(dy) * 1.4) {
-        fc.suppressClick = true;
-        setTimeout(function () { fc.suppressClick = false; }, 380);
-        goCard(dx < 0 ? 1 : -1);
-      }
+      fcDrag = { x: ev.clientX, y: ev.clientY, on: true };
     });
 
     cardEl.addEventListener('click', function (ev) {
