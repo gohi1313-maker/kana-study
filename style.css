@@ -822,10 +822,11 @@ main { position: relative; z-index: 1; padding: 34px 0 96px; }
   .stat { padding: 13px 15px 12px; }
   .stat-side {
     grid-column: 1 / -1; border-left: 0; border-top: 1px solid var(--line);
-    flex-direction: row; justify-content: space-between; align-items: center;
-    min-width: 0; padding: 11px 15px;
+    display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 7px 14px;
+    min-width: 0; padding: 12px 15px;
   }
-  .stat-side .row { flex: 0 1 auto; }
+  .stat-side .row { min-width: 0; gap: 6px; }
+  .stat-side .row:nth-child(3) { grid-column: 1 / -1; justify-content: flex-start; }
 
   .table-card { padding: 6px; border-radius: 15px; }
   .kana-table { grid-template-columns: 34px repeat(5, minmax(0, 1fr)); grid-auto-rows: 66px; max-width: none; }
