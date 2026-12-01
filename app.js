@@ -505,11 +505,14 @@
     card.dataset.sc = sc;
     card.classList.toggle('is-fallback', !(ART.get && ART.get(ch)));
     card.classList.remove('show-glyph');
+    var hasArt = !!(ART.get && ART.get(ch));
+    $('#artHead').textContent = hasArt ? '그림 연상' : '글자 모양';
     $('#artInner').innerHTML = artInnerHTML(e, sc);
     var overlayBtn = $('[data-art="overlay"]', card);
     if (overlayBtn) overlayBtn.textContent = '글자 겹치기';
     var strokeBtn = $('[data-art="stroke"]', card);
     if (strokeBtn) { strokeBtn.textContent = '▶ 획순'; strokeBtn.classList.remove('is-playing'); }
+    if (strokeBtn) strokeBtn.hidden = STROKE.count(ch) === 0;
     if (!(ART.get && ART.get(ch)) && overlayBtn) overlayBtn.hidden = true;
 
     var hook = hookOf(e, sc);
@@ -518,11 +521,12 @@
     hookEl.hidden = !hook;
 
     /* 스토리 */
-    $('#modalMnemonic').textContent = mnemonicOf(e, sc);
+    var mnemonic = mnemonicOf(e, sc);
+    $('#modalMnemonic').textContent = mnemonic;
     var noteEl = $('#modalNote');
     var tip = tipOf(e, sc);
     var note = tip || e.note || '';
-    if (note) {
+    if (note && note !== mnemonic) {
       noteEl.innerHTML = (tip ? '<b>TIP</b> ' : '') + esc(note);
       noteEl.hidden = false;
     } else {
