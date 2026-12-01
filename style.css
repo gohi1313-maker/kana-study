@@ -668,7 +668,7 @@ main { position: relative; z-index: 1; padding: 34px 0 96px; }
   transition: transform .16s var(--ease), border-color .16s, background .16s, color .16s;
 }
 .q-opt .kana { font-family: var(--mincho); font-size: 26px; font-weight: 600; line-height: 1; }
-.q-opt .ko-opt { font-size: 17px; }
+.q-opt .ko-opt { font-size: 19px; }
 .q-opt:hover:not(:disabled) { border-color: var(--indigo); background: var(--indigo-ghost); transform: translateY(-1px); }
 .q-opt:disabled { cursor: default; }
 .q-opt.is-right { border-color: var(--good); background: var(--good-soft); color: var(--good); }
@@ -701,7 +701,7 @@ main { position: relative; z-index: 1; padding: 34px 0 96px; }
 /* ---------- 10. 짝짓기 ---------- */
 .match-hud {
   display: flex; align-items: center; gap: 20px; flex-wrap: wrap;
-  padding: 12px 16px; margin-bottom: 14px;
+  padding: 12px 16px; margin: 0 auto 14px; max-width: 560px;
   background: var(--paper-2); border: 1px solid var(--line); border-radius: 14px;
   font-size: 12.5px; color: var(--ink-soft);
 }
@@ -739,15 +739,16 @@ main { position: relative; z-index: 1; padding: 34px 0 96px; }
 .tile.is-picked { border-color: var(--indigo); background: var(--indigo-soft); box-shadow: 0 0 0 3px var(--indigo-ghost); }
 .tile.is-wrong { border-color: var(--shu); background: var(--shu-soft); animation: shake .34s ease; }
 .tile.is-matched {
-  opacity: .34; cursor: default;
+  cursor: default;
   background: var(--good-soft); border-color: transparent;
   transform: scale(.96);
-  color: var(--good);
+  color: transparent;
 }
+.tile.is-matched .tile-num { opacity: .18; }
 .tile.is-matched::after {
   content: ""; position: absolute; inset: 0;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232c7a5b' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12.5l5 5L20 6.5'/%3E%3C/svg%3E") center / 34% no-repeat;
-  opacity: .55;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232c7a5b' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12.5l5 5L20 6.5'/%3E%3C/svg%3E") center / 32% no-repeat;
+  opacity: .75;
 }
 .tile .tile-num { position: absolute; top: 6px; left: 8px; font-family: var(--kr); font-size: 8.5px; color: var(--ink-mute); opacity: .45; }
 

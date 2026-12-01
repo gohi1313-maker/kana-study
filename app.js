@@ -599,7 +599,8 @@
               '<span class="fc-glyph">' + K.glyph(e, sc) + '</span>' +
               '<span class="fc-tap">눌러서 뒤집기</span>' +
             '</div>' +
-            '<div class="fc-face fc-back">' +
+            '<div class="fc-face fc-back" aria-hidden="true">' +
+              '<span class="fc-script">' + (sc === 'k' ? 'カタカナ' : 'ひらがな') + ' · ' + e.row + '</span>' +
               '<span class="fc-ko">' + e.ko + '</span>' +
               '<span class="fc-romaji">' + e.r + '</span>' +
               '<span class="fc-mnemonic">' + mnemonic + '</span>' +
@@ -616,7 +617,13 @@
       '</div>';
 
     const cardEl = $('#flashcard');
-    cardEl.addEventListener('click', () => cardEl.classList.toggle('is-flipped'));
+    cardEl.addEventListener('click', () => {
+      const flipped = cardEl.classList.toggle('is-flipped');
+      const front = cardEl.querySelector('.fc-front');
+      const back = cardEl.querySelector('.fc-back');
+      if (front) front.setAttribute('aria-hidden', flipped ? 'true' : 'false');
+      if (back) back.setAttribute('aria-hidden', flipped ? 'false' : 'true');
+    });
   }
 
   $('#fcBody').addEventListener('click', (e) => {
