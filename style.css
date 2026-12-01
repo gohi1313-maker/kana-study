@@ -142,6 +142,8 @@ a { color: inherit; }
   color: var(--ink-mute); font-weight: 600; margin-top: 3px;
 }
 
+[data-theme="dark"] .brand-mark { background: #b5453b; color: #fdf3ea; }
+
 .tabs { display: flex; gap: 4px; margin-left: 6px; }
 .tab {
   display: inline-flex; align-items: center; gap: 7px;
@@ -617,6 +619,8 @@ main { position: relative; z-index: 1; padding: 34px 0 96px; }
 .setup-label { width: 78px; flex: none; font-size: 12.5px; font-weight: 600; color: var(--ink-soft); }
 .quiz-start-row { display: flex; align-items: center; gap: 14px; margin-top: 16px; flex-wrap: wrap; }
 .quiz-start-row .hint { margin: 0; }
+.hint { font-size: 12.5px; color: var(--ink-mute); line-height: 1.5; }
+.lang-note { letter-spacing: .04em; }
 
 .quiz-top { display: flex; align-items: center; gap: 14px; margin-bottom: 18px; flex-wrap: wrap; }
 .q-progress { flex: 1; height: 5px; border-radius: 99px; background: var(--paper-3); overflow: hidden; min-width: 120px; }
@@ -816,7 +820,7 @@ main { position: relative; z-index: 1; padding: 34px 0 96px; }
 
   .modal { padding: 0; }
   .modal-panel {
-    width: 100%; max-height: 100vh; height: 100%;
+    width: 100%; max-height: 100vh; max-height: 100dvh; height: 100%;
     border-radius: 0; border: 0;
   }
   .modal-body { grid-template-columns: 1fr; padding: 16px 16px 40px; gap: 4px; }
