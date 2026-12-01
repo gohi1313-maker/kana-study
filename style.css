@@ -87,6 +87,7 @@ body {
 h1, h2, h3, h4 { margin: 0; font-weight: 700; letter-spacing: -.02em; }
 p { margin: 0; }
 button { font: inherit; color: inherit; }
+button, .kana-cell, .tile, .q-opt, .seg, .tabs, .icon-btn, .fc-tap { user-select: none; -webkit-user-select: none; }
 a { color: inherit; }
 ::selection { background: var(--indigo); color: var(--paper-2); }
 
@@ -326,7 +327,7 @@ main { position: relative; z-index: 1; padding: 34px 0 96px; }
   padding: 7px 2px 8px;
   background: var(--paper-2);
   font-family: var(--jp);
-  font-size: 11px; letter-spacing: .12em;
+  font-size: 11.5px; letter-spacing: .12em; font-weight: 600;
   color: var(--ink-soft);
   text-transform: uppercase;
   font-weight: 600;
