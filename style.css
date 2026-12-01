@@ -674,7 +674,7 @@ main { position: relative; z-index: 1; padding: 34px 0 96px; }
 .fc-face.is-hidden { visibility: hidden; }
 .fc-back {
   transform: rotateY(-180deg);
-  justify-content: flex-start;
+  justify-content: center;
   gap: 6px;
   padding: 30px 18px 18px;
   overflow: visible;
@@ -709,7 +709,7 @@ main { position: relative; z-index: 1; padding: 34px 0 96px; }
 [data-theme="dark"] .fc-tap::before { animation: none; border-top-color: currentColor; opacity: .4; }
 @keyframes spin { to { transform: rotate(360deg); } }
 
-.fc-back .art-card { width: 176px; margin-top: 4px; flex: none; }
+.fc-back .art-card { width: 210px; margin-top: 8px; flex: none; }
 .fc-back .art-tools { right: 5px; bottom: 5px; gap: 3px; flex-direction: column; align-items: stretch; }
 .fc-back .art-btn { padding: 4px 6px; font-size: 9.5px; text-align: center; }
 .fc-hook {
