@@ -506,7 +506,8 @@ main { position: relative; z-index: 1; padding: 34px 0 96px; }
 /* 그림 연상 카드 */
 .art-card {
   position: relative;
-  width: 268px; max-width: 100%;
+  width: 288px; max-width: 100%;
+  margin-inline: auto;
   aspect-ratio: 1 / 1;
   border-radius: 18px;
   overflow: hidden;
@@ -560,7 +561,7 @@ main { position: relative; z-index: 1; padding: 34px 0 96px; }
 .art-card.is-fallback .art-glyph { opacity: .9; }
 .art-card.is-fallback .art-inner { display: grid; place-items: center; background: radial-gradient(circle at 32% 28%, var(--paper-2), var(--paper-3) 72%); }
 .art-card.is-fallback .art-fallback-glyph { font-family: var(--mincho); font-size: 108px; font-weight: 600; color: var(--shu); line-height: 1; }
-.art-hook { margin-top: 10px; font-size: 13px; line-height: 1.6; color: var(--ink-soft); max-width: 34ch; }
+.art-hook { margin: 10px auto 0; font-size: 13px; line-height: 1.6; color: var(--ink-soft); max-width: 34ch; text-align: center; }
 .art-hook b { color: var(--ink); font-weight: 700; }
 
 /* 따라쓰기 */
