@@ -806,7 +806,6 @@ main { position: relative; z-index: 1; padding: 34px 0 96px; }
 .fc-mnemonic {
   margin-top: 4px; font-size: 13px; line-height: 1.6; color: var(--ink-soft);
   text-align: center; max-width: 38ch;
-  display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
 }
 
 .fc-actions {

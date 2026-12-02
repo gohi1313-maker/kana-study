@@ -555,7 +555,12 @@
     btn.classList.toggle('is-done', learned);
     btn.textContent = (sc === 'k' ? '카타카나' : '히라가나') + (learned ? ' 외웠어요 ✓' : ' 외웠어요');
 
-    $('#modalEx').innerHTML = e.ex.map(function (ex) {
+    var exList = e.ex ? e.ex.slice() : [];
+    var exInfo = extraOf(ch);
+    if (sc === 'k' && exInfo && exInfo.word && exInfo.word.jp) {
+      exList.unshift([exInfo.word.jp, exInfo.word.kr || '', exInfo.word.mean || '']);
+    }
+    $('#modalEx').innerHTML = exList.map(function (ex) {
       return '<li><span class="w">' + esc(ex[0]) + '</span><span class="r">' + esc(ex[1]) + '</span>' +
         '<span class="m">' + esc(ex[2]) + '</span>' +
         '<button class="play" type="button" data-say="' + esc(ex[0]) + '" aria-label="' + esc(ex[0]) + ' 발음 듣기">' +
