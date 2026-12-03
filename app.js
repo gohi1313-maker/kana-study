@@ -120,6 +120,12 @@
       .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   }
 
+  /* 한국어 문장 속 가나 조각을 일본어 폰트로 감싸기 (예: "コーヒー(커피)") */
+  var KANA_RUN = /[\u3041-\u3096\u30A1-\u30FA\u30FC]{1,}/g;
+  function jpify(s) {
+    return esc(s).replace(KANA_RUN, function (m) { return '<span class="jp">' + m + '</span>'; });
+  }
+
   var byGlyph = {};
   K.all.forEach(function (e) { byGlyph[e.h] = { e: e, sc: 'h' }; byGlyph[e.k] = { e: e, sc: 'k' }; });
 
@@ -238,12 +244,12 @@
     if (status) {
       status.innerHTML =
         '<div class="stat">' +
-          '<div class="stat-top"><span>히라가나 ひらがな</span><b>' + ph + '<i>%</i></b></div>' +
+          '<div class="stat-top"><span>히라가나 <em class="stat-jp">ひらがな</em></span><b>' + ph + '<i>%</i></b></div>' +
           '<div class="bar"><i style="width:' + ph + '%"></i></div>' +
           '<small>' + nh + ' / ' + total + '자 암기</small>' +
         '</div>' +
         '<div class="stat">' +
-          '<div class="stat-top"><span>카타카나 カタカナ</span><b>' + pk + '<i>%</i></b></div>' +
+          '<div class="stat-top"><span>카타카나 <em class="stat-jp">カタカナ</em></span><b>' + pk + '<i>%</i></b></div>' +
           '<div class="bar"><i style="width:' + pk + '%"></i></div>' +
           '<small>' + nk + ' / ' + total + '자 암기</small>' +
         '</div>' +
@@ -517,17 +523,17 @@
 
     var hook = hookOf(e, sc);
     var hookEl = $('#artHook');
-    hookEl.textContent = hook;
+    hookEl.innerHTML = jpify(hook);
     hookEl.hidden = !hook;
 
     /* 스토리 */
     var mnemonic = mnemonicOf(e, sc);
-    $('#modalMnemonic').textContent = mnemonic;
+    $('#modalMnemonic').innerHTML = jpify(mnemonic);
     var noteEl = $('#modalNote');
     var tip = tipOf(e, sc);
     var note = tip || e.note || '';
     if (note && note !== mnemonic) {
-      noteEl.innerHTML = (tip ? '<b>TIP</b> ' : '') + esc(note);
+      noteEl.innerHTML = (tip ? '<b>TIP</b> ' : '') + jpify(note);
       noteEl.hidden = false;
     } else {
       noteEl.hidden = true;
@@ -782,7 +788,7 @@
       artCardHTML(e, sc) +
       (hook ? '<p class="fc-hook">' + esc(hook) + '</p>' : '') +
       '<div class="fc-meta"><b>' + esc(e.ko) + '</b><span>' + esc(e.r) + '</span></div>' +
-      '<p class="fc-mnemonic">' + esc(mnemonicOf(e, sc)) + '</p>' +
+      '<p class="fc-mnemonic">' + jpify(mnemonicOf(e, sc)) + '</p>' +
     '</div>';
   }
 
@@ -1134,23 +1140,38 @@
       quiz.streak = 0;
       fb.innerHTML = '정답은 <b>' + q.answerDisplay + '</b>' +
         (q.answerExtra ? ' (' + q.answerExtra + ')' : '') +
-        '<span class="why">' + esc(quizMnemonic(q.entry)) + '</span>';
+        '<span class="why">' + jpify(quizMnemonic(q.entry)) + '</span>';
       fb.className = 'q-feedback wrong';
       S.wrong[q.entry.id] = (S.wrong[q.entry.id] || 0) + 1;
       save();
       renderStatus();
     }
 
+    var last = quiz.idx >= quiz.queue.length - 1;
+    fb.insertAdjacentHTML('beforeend',
+      '<button class="q-next" type="button" data-qnext="1">' +
+      (last ? '결과 보기' : '다음 문제') + ' →</button>');
+
     $('#qStreak').textContent = '연속 ' + quiz.streak;
     $('#qStreak').classList.toggle('is-hot', quiz.streak >= 3);
     $('#qBar').style.width = ((quiz.idx + 1) / quiz.queue.length) * 100 + '%';
 
-    quiz.timer = setTimeout(function () {
-      quiz.idx += 1;
-      if (quiz.idx >= quiz.queue.length) finishQuiz();
-      else renderQuestion();
-    }, ok ? 780 : 1450);
+    quiz.timer = setTimeout(nextQuestion, ok ? 1100 : 2800);
   }
+
+  function nextQuestion() {
+    if (!quiz.active) return;
+    clearTimeout(quiz.timer);
+    quiz.idx += 1;
+    if (quiz.idx >= quiz.queue.length) finishQuiz();
+    else renderQuestion();
+  }
+
+  $('#qFeedback').addEventListener('click', function (e) {
+    if (!e.target.closest('[data-qnext]')) return;
+    if (!quiz.answered) return;
+    nextQuestion();
+  });
 
   function quizMnemonic(e) {
     var sc = S.prefs.quizMode === 'hira2kata' ? 'h' : S.prefs.quizScript;
@@ -1418,7 +1439,7 @@
 
   function renderConfuse() {
     $('#traps').innerHTML = TRAPS.map(function (t) {
-      return '<div class="trap"><em>카타카나 3대 함정</em><b>' + t.ch + '</b><span>' + esc(t.title) + ' · ' + esc(t.desc) + '</span></div>';
+      return '<div class="trap"><em>카타카나 3대 함정</em><b>' + t.ch + '</b><span>' + jpify(t.title) + ' · ' + jpify(t.desc) + '</span></div>';
     }).join('');
 
     $('#confuseList').innerHTML = (X.confusing || []).map(function (g) {
@@ -1506,5 +1527,17 @@
 
   if (document.fonts && document.fonts.ready) {
     document.fonts.ready.then(function () { if (modal.open) sizePad(); });
+  }
+
+  /* 모바일에서는 한 번 본 뒤에는 오십음도 안내를 접어 두어 표가 바로 보이게 */
+  var guide = $('.chart-guide');
+  if (guide) {
+    if (window.matchMedia && window.matchMedia('(max-width: 760px)').matches && S.prefs.guideSeen) {
+      guide.open = false;
+    }
+    if (guide.open && !S.prefs.guideSeen) { S.prefs.guideSeen = true; save(); }
+    guide.addEventListener('toggle', function () {
+      if (guide.open && !S.prefs.guideSeen) { S.prefs.guideSeen = true; save(); }
+    });
   }
 })();
