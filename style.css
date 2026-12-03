@@ -921,7 +921,7 @@ main { position: relative; z-index: 1; padding: 34px 0 96px; }
 }
 .q-next:hover { background: var(--indigo-ghost); border-color: var(--line-strong); }
 [data-theme="dark"] .art-card img,
-[data-theme="dark"] .fc-back img { filter: brightness(.72) saturate(.9) contrast(.98); }
+[data-theme="dark"] .fc-back img { filter: brightness(.8) saturate(.95) contrast(1.03); }
 
 .result { text-align: center; padding: 26px 12px 10px; }
 .result-score { font-family: var(--kr); font-size: 58px; font-weight: 700; line-height: 1; letter-spacing: -.04em; }
